@@ -1,0 +1,34 @@
+@model SubcategoryListItem
+@{
+    ViewData["Title"] = "Delete subcategory";
+}
+
+<h1 class="h3 mb-0">Delete subcategory "@Model.Name"?</h1>
+<p class="text-muted">Deletes the row from <span class="object-name">Production.ProductSubcategory</span>.</p>
+
+@if (Model.ProductCount > 0)
+{
+    <div class="alert alert-warning">
+        @Model.ProductCount products still use this subcategory, so the foreign key
+        <span class="object-name">FK_Product_ProductSubcategory_ProductSubcategoryID</span> will make the database refuse the delete.
+        EF Core is set to never clear those products for you.
+    </div>
+}
+
+<dl class="row details">
+    <dt class="col-sm-3">ID</dt>
+    <dd class="col-sm-9">@Model.ProductSubcategoryID</dd>
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Category</dt>
+    <dd class="col-sm-9">@Model.CategoryName</dd>
+    <dt class="col-sm-3">Products</dt>
+    <dd class="col-sm-9">@Model.ProductCount</dd>
+    <dt class="col-sm-3">Last modified</dt>
+    <dd class="col-sm-9">@Format.Timestamp(Model.ModifiedDate)</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.ProductSubcategoryID" method="post" class="d-flex gap-2">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" asp-route-categoryId="@Model.ProductCategoryID" class="btn btn-outline-secondary">Cancel</a>
+</form>

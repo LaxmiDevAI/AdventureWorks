@@ -1,0 +1,15 @@
+@{
+    var messages = new[]
+    {
+        (Text: TempData[StatusMessage.Success] as string, Css: "alert-success"),
+        (Text: TempData[StatusMessage.Warning] as string, Css: "alert-warning"),
+        (Text: TempData[StatusMessage.Error] as string, Css: "alert-danger")
+    };
+}
+@foreach (var message in messages.Where(m => !string.IsNullOrEmpty(m.Text)))
+{
+    <div class="alert @message.Css alert-dismissible fade show" role="alert">
+        @message.Text
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}

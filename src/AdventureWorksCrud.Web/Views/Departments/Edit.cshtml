@@ -1,0 +1,22 @@
+@model Department
+@{
+    ViewData["Title"] = "Edit department";
+}
+
+<h1 class="h3 mb-0">Edit department @Model.DepartmentID</h1>
+<p class="text-muted">
+    Runs an <code>UPDATE</code> that sets <code>ModifiedDate</code> to the current time on
+    <span class="object-name">HumanResources.Department</span> through ADO.NET.
+</p>
+
+<form asp-action="Edit" asp-route-id="@Model.DepartmentID" method="post">
+    <partial name="_DepartmentForm" model="Model" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,25 @@
+@model Department
+@{
+    var groupNames = ViewData["GroupNames"] as IEnumerable<string> ?? Enumerable.Empty<string>();
+}
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div style="max-width: 28rem;">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="GroupName" class="form-label"></label>
+        <input asp-for="GroupName" class="form-control" list="department-groups" />
+        <datalist id="department-groups">
+            @foreach (var group in groupNames)
+            {
+                <option value="@group"></option>
+            }
+        </datalist>
+        <span asp-validation-for="GroupName" class="text-danger small"></span>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+@model ProductSubcategory
+@{
+    var categories = ViewData["Categories"] as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>
+        ?? Enumerable.Empty<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>();
+}
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div style="max-width: 28rem;">
+    <div class="mb-3">
+        <label asp-for="ProductCategoryID" class="form-label"></label>
+        <select asp-for="ProductCategoryID" asp-items="categories" class="form-select">
+            <option value="0">Choose a category</option>
+        </select>
+        <span asp-validation-for="ProductCategoryID" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+</div>

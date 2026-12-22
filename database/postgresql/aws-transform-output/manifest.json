@@ -1,0 +1,18 @@
+{
+  "version": "2.0",
+  "database_name": "AdventureWorks2022",
+  "execution_order": [
+    {
+      "file": "postgres-completed-deployment.sql",
+      "type": "all",
+      "object_count": 271
+    }
+  ],
+  "custom_rules": [
+    "custom_rules_20261213T182244Z.json"
+  ],
+  "source": "assembled_source.sql",
+  "validation_reports": "RoutineConversion_AdventureWorks2022_report_artifacts.zip",
+  "constraints_filtered_file": "postgres-deployment-constraints-filtered.sql",
+  "constraints_only_file": "postgres-deployment-constraints-only.sql"
+}

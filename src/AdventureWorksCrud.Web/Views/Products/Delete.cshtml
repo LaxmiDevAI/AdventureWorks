@@ -1,0 +1,24 @@
+@model Product
+@{
+    ViewData["Title"] = "Delete product";
+}
+
+<h1 class="h3 mb-0">Delete product @Model.ProductID?</h1>
+<p class="text-muted">Deletes the row from <span class="object-name">Production.Product</span>.</p>
+
+<div class="alert alert-warning">
+    Most of the original AdventureWorks products are used by sales orders, inventory and price history,
+    so the database will refuse to delete them and you will see its foreign key message. That is expected.
+    Products you created yourself can be deleted.
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <partial name="_ProductSummary" model="Model" />
+    </div>
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.ProductID" method="post" class="d-flex gap-2">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Details" asp-route-id="@Model.ProductID" class="btn btn-outline-secondary">Cancel</a>
+</form>

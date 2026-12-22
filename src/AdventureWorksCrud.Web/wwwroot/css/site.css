@@ -1,0 +1,45 @@
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f7f7f9;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* The validation summary tag helper renders an empty box when there are no errors. Hide it. */
+.validation-summary-valid {
+  display: none;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.card-stat .display-6 {
+  font-weight: 600;
+}
+
+.object-name {
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  color: #6c757d;
+}
+
+dl.details dt {
+  font-weight: 500;
+  color: #495057;
+}
+
+dl.details dd {
+  margin-bottom: 0.6rem;
+}

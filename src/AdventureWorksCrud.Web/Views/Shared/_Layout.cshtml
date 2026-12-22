@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+@{
+    var currentController = ViewContext.RouteData.Values["controller"] as string;
+    string NavClass(string controller) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) ? "nav-link active" : "nav-link";
+}
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | AdventureWorks CRUD</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">AdventureWorks CRUD</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="@NavClass("Products")" asp-controller="Products" asp-action="Index">Products</a></li>
+                        <li class="nav-item"><a class="@NavClass("Categories")" asp-controller="Categories" asp-action="Index">Categories</a></li>
+                        <li class="nav-item"><a class="@NavClass("Subcategories")" asp-controller="Subcategories" asp-action="Index">Subcategories</a></li>
+                        <li class="nav-item"><a class="@NavClass("Departments")" asp-controller="Departments" asp-action="Index">Departments</a></li>
+                        <li class="nav-item"><a class="@NavClass("Reports")" asp-controller="Reports" asp-action="Index">Reports</a></li>
+                    </ul>
+                    <span class="navbar-text small">Database: AdventureWorks2022</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container pb-5" role="main">
+        <partial name="_StatusMessages" />
+        @RenderBody()
+    </main>
+
+    <footer class="border-top py-3 text-muted small">
+        <div class="container">
+            Running on @System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

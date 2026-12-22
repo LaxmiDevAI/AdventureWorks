@@ -1,0 +1,79 @@
+@model Product
+@{
+    var flags = (Model.MakeFlag ? "Made in house" : "Purchased") + ", " +
+                (Model.FinishedGoodsFlag ? "finished good (can be sold)" : "not sold on its own");
+}
+
+<dl class="row details mb-0">
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.ProductID)</dt>
+    <dd class="col-sm-8">@Model.ProductID</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Name)</dt>
+    <dd class="col-sm-8">@Model.Name</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.ProductNumber)</dt>
+    <dd class="col-sm-8"><code>@Model.ProductNumber</code></dd>
+
+    <dt class="col-sm-4">Category / Subcategory</dt>
+    <dd class="col-sm-8">
+        @if (Model.ProductSubcategory is null)
+        {
+            <span class="text-muted">(none)</span>
+        }
+        else
+        {
+            @($"{Model.ProductSubcategory.ProductCategory?.Name} / {Model.ProductSubcategory.Name}")
+        }
+    </dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.ProductModelID)</dt>
+    <dd class="col-sm-8">@(Model.ProductModel?.Name ?? "(none)")</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.StandardCost)</dt>
+    <dd class="col-sm-8">@Format.Money(Model.StandardCost)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.ListPrice)</dt>
+    <dd class="col-sm-8">@Format.Money(Model.ListPrice)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Color)</dt>
+    <dd class="col-sm-8">@(Model.Color ?? "(none)")</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Size)</dt>
+    <dd class="col-sm-8">@($"{Model.Size} {Model.SizeUnitMeasureCode}".Trim())</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Weight)</dt>
+    <dd class="col-sm-8">@($"{Format.Number(Model.Weight)} {Model.WeightUnitMeasureCode}".Trim())</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.ProductLine)</dt>
+    <dd class="col-sm-8">@ProductCodes.Describe(ProductCodes.ProductLines, Model.ProductLine)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Class)</dt>
+    <dd class="col-sm-8">@ProductCodes.Describe(ProductCodes.Classes, Model.Class)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Style)</dt>
+    <dd class="col-sm-8">@ProductCodes.Describe(ProductCodes.Styles, Model.Style)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.SafetyStockLevel)</dt>
+    <dd class="col-sm-8">@Model.SafetyStockLevel</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.ReorderPoint)</dt>
+    <dd class="col-sm-8">@Model.ReorderPoint</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.DaysToManufacture)</dt>
+    <dd class="col-sm-8">@Model.DaysToManufacture</dd>
+
+    <dt class="col-sm-4">Flags</dt>
+    <dd class="col-sm-8">@flags</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.SellStartDate)</dt>
+    <dd class="col-sm-8">@Format.Date(Model.SellStartDate)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.SellEndDate)</dt>
+    <dd class="col-sm-8">@Format.Date(Model.SellEndDate)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.DiscontinuedDate)</dt>
+    <dd class="col-sm-8">@Format.Date(Model.DiscontinuedDate)</dd>
+
+    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.ModifiedDate)</dt>
+    <dd class="col-sm-8">@Format.Timestamp(Model.ModifiedDate)</dd>
+</dl>

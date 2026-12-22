@@ -1,0 +1,19 @@
+@model ProductSubcategory
+@{
+    ViewData["Title"] = "Edit subcategory";
+}
+
+<h1 class="h3 mb-0">Edit subcategory @Model.ProductSubcategoryID</h1>
+<p class="text-muted">Updates <span class="object-name">Production.ProductSubcategory</span>. Last modified @Format.Timestamp(Model.ModifiedDate).</p>
+
+<form asp-action="Edit" asp-route-id="@Model.ProductSubcategoryID" method="post">
+    <partial name="_SubcategoryForm" model="Model" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" asp-route-categoryId="@Model.ProductCategoryID" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

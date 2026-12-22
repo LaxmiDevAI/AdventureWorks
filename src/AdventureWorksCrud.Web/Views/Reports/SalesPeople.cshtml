@@ -1,0 +1,47 @@
+@model IReadOnlyList<SalesPersonSummary>
+@{
+    ViewData["Title"] = "Sales people";
+}
+
+<div class="mb-3">
+    <h1 class="h3 mb-0">Sales people</h1>
+    <span class="object-name">Sales.vSalesPerson (view), read with EF Core</span>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>Job title</th>
+                <th>Territory</th>
+                <th>Country</th>
+                <th class="text-end">Sales YTD</th>
+                <th class="text-end">Sales last year</th>
+                <th class="text-end">Quota</th>
+                <th class="text-end">YTD vs quota</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var person in Model)
+            {
+                <tr>
+                    <td>
+                        @person.FullName
+                        @if (!string.IsNullOrEmpty(person.EmailAddress))
+                        {
+                            <div class="small text-muted">@person.EmailAddress</div>
+                        }
+                    </td>
+                    <td>@person.JobTitle</td>
+                    <td>@(person.TerritoryName is null ? "(none)" : $"{person.TerritoryName} ({person.TerritoryGroup})")</td>
+                    <td>@person.CountryRegionName</td>
+                    <td class="text-end">@Format.Money(person.SalesYTD)</td>
+                    <td class="text-end">@Format.Money(person.SalesLastYear)</td>
+                    <td class="text-end">@Format.Money(person.SalesQuota)</td>
+                    <td class="text-end">@(person.QuotaPercent is null ? "" : Format.Number(person.QuotaPercent, 0) + "%")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

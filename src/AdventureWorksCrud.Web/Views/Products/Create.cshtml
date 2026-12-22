@@ -1,0 +1,19 @@
+@model Product
+@{
+    ViewData["Title"] = "New product";
+}
+
+<h1 class="h3 mb-0">New product</h1>
+<p class="text-muted">Inserts a row into <span class="object-name">Production.Product</span> with EF Core. The rowguid column is filled by the database.</p>
+
+<form asp-action="Create" method="post">
+    <partial name="_ProductForm" model="Model" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Create product</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

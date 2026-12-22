@@ -1,0 +1,158 @@
+@model Product
+@{
+    var lookups = ViewData["Lookups"] as ProductLookups ?? new ProductLookups();
+}
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="card mb-3">
+    <div class="card-header">Basics</div>
+    <div class="card-body row g-3">
+        <div class="col-md-6">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ProductNumber" class="form-label"></label>
+            <input asp-for="ProductNumber" class="form-control" placeholder="For example BK-R99X-58" />
+            <span asp-validation-for="ProductNumber" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ProductSubcategoryID" class="form-label"></label>
+            <select asp-for="ProductSubcategoryID" asp-items="lookups.Subcategories" class="form-select">
+                <option value="">(none)</option>
+            </select>
+            <span asp-validation-for="ProductSubcategoryID" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ProductModelID" class="form-label"></label>
+            <select asp-for="ProductModelID" asp-items="lookups.Models" class="form-select">
+                <option value="">(none)</option>
+            </select>
+            <span asp-validation-for="ProductModelID" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <div class="form-check">
+                <input asp-for="MakeFlag" class="form-check-input" />
+                <label asp-for="MakeFlag" class="form-check-label"></label>
+            </div>
+            <div class="form-check">
+                <input asp-for="FinishedGoodsFlag" class="form-check-input" />
+                <label asp-for="FinishedGoodsFlag" class="form-check-label"></label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">Price and stock</div>
+    <div class="card-body row g-3">
+        <div class="col-md-3">
+            <label asp-for="StandardCost" class="form-label"></label>
+            <input asp-for="StandardCost" type="number" step="0.0001" min="0" class="form-control" />
+            <span asp-validation-for="StandardCost" class="text-danger small"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="ListPrice" class="form-label"></label>
+            <input asp-for="ListPrice" type="number" step="0.0001" min="0" class="form-control" />
+            <span asp-validation-for="ListPrice" class="text-danger small"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="SafetyStockLevel" class="form-label"></label>
+            <input asp-for="SafetyStockLevel" min="1" class="form-control" />
+            <span asp-validation-for="SafetyStockLevel" class="text-danger small"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="ReorderPoint" class="form-label"></label>
+            <input asp-for="ReorderPoint" min="1" class="form-control" />
+            <span asp-validation-for="ReorderPoint" class="text-danger small"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="DaysToManufacture" class="form-label"></label>
+            <input asp-for="DaysToManufacture" min="0" class="form-control" />
+            <span asp-validation-for="DaysToManufacture" class="text-danger small"></span>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">Appearance and size</div>
+    <div class="card-body row g-3">
+        <div class="col-md-3">
+            <label asp-for="Color" class="form-label"></label>
+            <input asp-for="Color" class="form-control" list="product-colors" />
+            <datalist id="product-colors">
+                @foreach (var color in lookups.Colors)
+                {
+                    <option value="@color"></option>
+                }
+            </datalist>
+            <span asp-validation-for="Color" class="text-danger small"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Size" class="form-label"></label>
+            <input asp-for="Size" class="form-control" placeholder="58, M, XL" />
+            <span asp-validation-for="Size" class="text-danger small"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="SizeUnitMeasureCode" class="form-label"></label>
+            <select asp-for="SizeUnitMeasureCode" asp-items="lookups.UnitMeasures" class="form-select">
+                <option value="">(none)</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Weight" class="form-label"></label>
+            <input asp-for="Weight" type="number" step="0.01" min="0.01" class="form-control" />
+            <span asp-validation-for="Weight" class="text-danger small"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="WeightUnitMeasureCode" class="form-label"></label>
+            <select asp-for="WeightUnitMeasureCode" asp-items="lookups.UnitMeasures" class="form-select">
+                <option value="">(none)</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="ProductLine" class="form-label"></label>
+            <select asp-for="ProductLine" asp-items="lookups.ProductLines" class="form-select">
+                <option value="">(none)</option>
+            </select>
+            <span asp-validation-for="ProductLine" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Class" class="form-label"></label>
+            <select asp-for="Class" asp-items="lookups.Classes" class="form-select">
+                <option value="">(none)</option>
+            </select>
+            <span asp-validation-for="Class" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Style" class="form-label"></label>
+            <select asp-for="Style" asp-items="lookups.Styles" class="form-select">
+                <option value="">(none)</option>
+            </select>
+            <span asp-validation-for="Style" class="text-danger small"></span>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">Selling dates</div>
+    <div class="card-body row g-3">
+        <div class="col-md-4">
+            <label asp-for="SellStartDate" class="form-label"></label>
+            <input asp-for="SellStartDate" class="form-control" />
+            <span asp-validation-for="SellStartDate" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="SellEndDate" class="form-label"></label>
+            <input asp-for="SellEndDate" class="form-control" />
+            <span asp-validation-for="SellEndDate" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="DiscontinuedDate" class="form-label"></label>
+            <input asp-for="DiscontinuedDate" class="form-control" />
+            <span asp-validation-for="DiscontinuedDate" class="text-danger small"></span>
+        </div>
+    </div>
+</div>

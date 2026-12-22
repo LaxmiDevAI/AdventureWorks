@@ -1,0 +1,123 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1 class="h3 mb-3">AdventureWorks CRUD</h1>
+
+@if (Model.Connected)
+{
+    <div class="alert alert-success">
+        Connected to <strong>@Model.DatabaseName</strong> on <strong>@Model.DataSource</strong>.<br />
+        <span class="small">@Model.ServerVersion</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <a class="card card-stat text-decoration-none h-100" asp-controller="Products" asp-action="Index">
+                <div class="card-body">
+                    <div class="text-muted small">Products</div>
+                    <div class="display-6">@Model.ProductCount</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a class="card card-stat text-decoration-none h-100" asp-controller="Categories" asp-action="Index">
+                <div class="card-body">
+                    <div class="text-muted small">Categories</div>
+                    <div class="display-6">@Model.CategoryCount</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a class="card card-stat text-decoration-none h-100" asp-controller="Subcategories" asp-action="Index">
+                <div class="card-body">
+                    <div class="text-muted small">Subcategories</div>
+                    <div class="display-6">@Model.SubcategoryCount</div>
+                </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a class="card card-stat text-decoration-none h-100" asp-controller="Departments" asp-action="Index">
+                <div class="card-body">
+                    <div class="text-muted small">Departments</div>
+                    <div class="display-6">@Model.DepartmentCount</div>
+                </div>
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <h2 class="h5">Could not reach the database</h2>
+        <p class="mb-2"><code>@Model.ConnectionError</code></p>
+        <p class="mb-1">Things to check:</p>
+        <ol class="mb-0">
+            <li>PostgreSQL is running and listens on TCP port 5432 (or the port in your connection string).</li>
+            <li>The AdventureWorks database has been migrated to PostgreSQL and the <code>aw_app</code> role exists,
+                can log in with a password and has access to its schemas.</li>
+            <li>The connection string in <code>appsettings.json</code> matches your host name, port, database and password.</li>
+        </ol>
+    </div>
+}
+
+<h2 class="h5 mt-4">Runtime</h2>
+<table class="table table-sm bg-white w-auto">
+    <tbody>
+        <tr><th scope="row">.NET runtime</th><td>@Model.Runtime</td></tr>
+        <tr><th scope="row">EF Core provider</th><td>@Model.ProviderName</td></tr>
+    </tbody>
+</table>
+<p class="text-muted small">After AWS Transform, this table should show .NET 10 and the Npgsql (PostgreSQL) provider.</p>
+
+<h2 class="h5 mt-4">How each page talks to the database</h2>
+<p class="text-muted small">Every style below is something the AWS Transform code conversion has to handle when the database moves to PostgreSQL.</p>
+<div class="table-responsive">
+    <table class="table table-sm table-bordered bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Page</th>
+                <th>Data access</th>
+                <th>Database objects</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Products</td>
+                <td>EF Core LINQ: Where, OrderBy, Skip/Take paging, Include, SaveChanges</td>
+                <td><span class="object-name">Production.Product, ProductSubcategory, ProductCategory, ProductModel, UnitMeasure</span></td>
+            </tr>
+            <tr>
+                <td>Product details</td>
+                <td>EF Core raw SQL (<code>Database.SqlQuery</code>) calling a scalar function</td>
+                <td><span class="object-name">dbo.ufnGetStock</span></td>
+            </tr>
+            <tr>
+                <td>Categories, Subcategories</td>
+                <td>EF Core LINQ with grouped counts</td>
+                <td><span class="object-name">Production.ProductCategory, ProductSubcategory</span></td>
+            </tr>
+            <tr>
+                <td>Departments</td>
+                <td>ADO.NET (<code>NpgsqlConnection</code>, <code>NpgsqlCommand</code>) with hand written PostgreSQL SQL: LIMIT, INSERT ... RETURNING, LOCALTIMESTAMP, ILIKE with ||</td>
+                <td><span class="object-name">HumanResources.Department, EmployeeDepartmentHistory</span></td>
+            </tr>
+            <tr>
+                <td>Reports: Sales people</td>
+                <td>EF Core keyless entity mapped to a view</td>
+                <td><span class="object-name">Sales.vSalesPerson</span></td>
+            </tr>
+            <tr>
+                <td>Reports: Management chain</td>
+                <td>ADO.NET call to a set-returning function (<code>SELECT * FROM ...</code>)</td>
+                <td><span class="object-name">dbo.uspGetEmployeeManagers (recursive CTE replacing the SQL Server hierarchyid column)</span></td>
+            </tr>
+            <tr>
+                <td>Home</td>
+                <td>EF Core raw SQL</td>
+                <td><span class="object-name">version()</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

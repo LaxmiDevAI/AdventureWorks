@@ -1,0 +1,96 @@
+@model ProductIndexViewModel
+@{
+    ViewData["Title"] = "Products";
+    var products = Model.Products;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Products</h1>
+        <span class="object-name">Production.Product</span>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">New product</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="search" name="search" value="@Model.Search" class="form-control" placeholder="Search by name or product number" />
+    </div>
+    <div class="col-md-3">
+        <select name="categoryId" asp-items="Model.Categories" class="form-select">
+            <option value="">All categories</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="sort" asp-items="Model.SortOptions" class="form-select"></select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-secondary">Apply</button>
+    </div>
+</form>
+
+<p class="text-muted small mb-2">@products.TotalCount products found. Tip: sort by "Recently modified" to see the products you created.</p>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Number</th>
+                <th>Name</th>
+                <th>Category / Subcategory</th>
+                <th>Color</th>
+                <th class="text-end">List price</th>
+                <th>Status</th>
+                <th>Modified</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (products.Count == 0)
+            {
+                <tr><td colspan="8" class="text-center text-muted py-4">No products match these filters.</td></tr>
+            }
+            @foreach (var item in products)
+            {
+                <tr>
+                    <td class="text-nowrap"><code>@item.ProductNumber</code></td>
+                    <td>@item.Name</td>
+                    <td>@(item.Category is null ? "(none)" : $"{item.Category} / {item.Subcategory}")</td>
+                    <td>@item.Color</td>
+                    <td class="text-end">@Format.Money(item.ListPrice)</td>
+                    <td>
+                        <span class="badge @(item.Status == "Selling" ? "text-bg-success" : "text-bg-secondary")">@item.Status</span>
+                    </td>
+                    <td class="text-nowrap">@Format.Date(item.ModifiedDate)</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Details" asp-route-id="@item.ProductID" class="btn btn-sm btn-outline-secondary">Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.ProductID" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.ProductID" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<nav aria-label="Product pages">
+    <ul class="pagination pagination-sm">
+        <li class="page-item @(products.HasPreviousPage ? "" : "disabled")">
+            <a class="page-link" asp-action="Index"
+               asp-route-page="@(products.PageIndex - 1)"
+               asp-route-search="@Model.Search"
+               asp-route-categoryId="@Model.CategoryId"
+               asp-route-sort="@Model.Sort">Previous</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">Page @products.PageIndex of @products.TotalPages</span>
+        </li>
+        <li class="page-item @(products.HasNextPage ? "" : "disabled")">
+            <a class="page-link" asp-action="Index"
+               asp-route-page="@(products.PageIndex + 1)"
+               asp-route-search="@Model.Search"
+               asp-route-categoryId="@Model.CategoryId"
+               asp-route-sort="@Model.Sort">Next</a>
+        </li>
+    </ul>
+</nav>

@@ -1,0 +1,38 @@
+@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">@Model.Product.Name</h1>
+        <span class="object-name">Production.Product, ProductID = @Model.Product.ProductID</span>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Product.ProductID" class="btn btn-primary">Edit</a>
+        <a asp-action="Delete" asp-route-id="@Model.Product.ProductID" class="btn btn-outline-danger">Delete</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <partial name="_ProductSummary" model="Model.Product" />
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-muted small">Units in Miscellaneous Storage</div>
+                <div class="display-6">@Model.StockLevel</div>
+                <p class="small text-muted mb-0 mt-2">
+                    From the scalar function <span class="object-name">dbo.ufnGetStock(@Model.Product.ProductID)</span>,
+                    which sums Production.ProductInventory for location 6 only. It is called through EF Core raw SQL.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+@model Department
+@{
+    ViewData["Title"] = "New department";
+}
+
+<h1 class="h3 mb-0">New department</h1>
+<p class="text-muted">
+    Runs <code>INSERT ... RETURNING "DepartmentID";</code> against
+    <span class="object-name">HumanResources.Department</span> through ADO.NET.
+</p>
+
+<form asp-action="Create" method="post">
+    <partial name="_DepartmentForm" model="Model" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Create department</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,61 @@
+@model ManagersViewModel
+@{
+    ViewData["Title"] = "Management chain";
+}
+
+<div class="mb-3">
+    <h1 class="h3 mb-0">Management chain</h1>
+    <span class="object-name">SELECT * FROM dbo.uspGetEmployeeManagers(@@BusinessEntityID), called with ADO.NET</span>
+</div>
+
+<form asp-action="Managers" method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <select name="employeeId" asp-items="Model.Employees" class="form-select">
+            <option value="">Choose an employee</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">Show managers</button>
+    </div>
+</form>
+
+@if (Model.EmployeeId is not null)
+{
+    if (Model.Chain.Count == 0)
+    {
+        <div class="alert alert-info">
+            The function returned no rows for @(Model.EmployeeName ?? $"employee {Model.EmployeeId}").
+            The CEO is at the top of the hierarchy, so there is no manager above them.
+        </div>
+    }
+    else
+    {
+        <h2 class="h5">Managers above @Model.EmployeeName</h2>
+        <div class="table-responsive">
+            <table class="table table-sm bg-white">
+                <thead class="table-light">
+                    <tr>
+                        <th>Level</th>
+                        <th>Employee</th>
+                        <th>Organization node</th>
+                        <th>Reports to</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Chain)
+                    {
+                        <tr>
+                            <td>@row.RecursionLevel</td>
+                            <td>@row.FirstName @row.LastName <span class="text-muted small">(ID @row.BusinessEntityID)</span></td>
+                            <td><code>@row.OrganizationNode</code></td>
+                            <td>@row.ManagerFirstName @row.ManagerLastName</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="small text-muted">
+            Organization node is the text path of the employee's position in the org chart (for example /1/1/5/).
+        </p>
+    }
+}

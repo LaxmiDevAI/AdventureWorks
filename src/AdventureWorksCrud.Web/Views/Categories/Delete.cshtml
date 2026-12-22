@@ -1,0 +1,34 @@
+@model CategoryListItem
+@{
+    ViewData["Title"] = "Delete category";
+}
+
+<h1 class="h3 mb-0">Delete category "@Model.Name"?</h1>
+<p class="text-muted">Deletes the row from <span class="object-name">Production.ProductCategory</span>.</p>
+
+@if (Model.SubcategoryCount > 0)
+{
+    <div class="alert alert-warning">
+        @Model.SubcategoryCount subcategories still belong to this category, so the foreign key
+        <span class="object-name">FK_ProductSubcategory_ProductCategory_ProductCategoryID</span> will make the database refuse the delete.
+        Try it to see how the app reports the database error, or delete a category you created yourself.
+    </div>
+}
+
+<dl class="row details">
+    <dt class="col-sm-3">ID</dt>
+    <dd class="col-sm-9">@Model.ProductCategoryID</dd>
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Subcategories</dt>
+    <dd class="col-sm-9">@Model.SubcategoryCount</dd>
+    <dt class="col-sm-3">Products</dt>
+    <dd class="col-sm-9">@Model.ProductCount</dd>
+    <dt class="col-sm-3">Last modified</dt>
+    <dd class="col-sm-9">@Format.Timestamp(Model.ModifiedDate)</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.ProductCategoryID" method="post" class="d-flex gap-2">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

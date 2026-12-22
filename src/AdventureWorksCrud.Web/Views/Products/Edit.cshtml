@@ -1,0 +1,19 @@
+@model Product
+@{
+    ViewData["Title"] = "Edit product";
+}
+
+<h1 class="h3 mb-0">Edit product @Model.ProductID</h1>
+<p class="text-muted">Updates <span class="object-name">Production.Product</span>. Last modified @Format.Timestamp(Model.ModifiedDate).</p>
+
+<form asp-action="Edit" asp-route-id="@Model.ProductID" method="post">
+    <partial name="_ProductForm" model="Model" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Details" asp-route-id="@Model.ProductID" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

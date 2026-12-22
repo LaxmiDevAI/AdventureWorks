@@ -1,0 +1,19 @@
+@model ProductCategory
+@{
+    ViewData["Title"] = "New category";
+}
+
+<h1 class="h3 mb-0">New category</h1>
+<p class="text-muted">Inserts a row into <span class="object-name">Production.ProductCategory</span> with EF Core.</p>
+
+<form asp-action="Create" method="post">
+    <partial name="_CategoryForm" model="Model" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Create category</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

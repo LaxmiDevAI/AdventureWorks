@@ -1,0 +1,54 @@
+@model SubcategoryIndexViewModel
+@{
+    ViewData["Title"] = "Subcategories";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Product subcategories</h1>
+        <span class="object-name">Production.ProductSubcategory</span>
+    </div>
+    <a asp-action="Create" asp-route-categoryId="@Model.CategoryId" class="btn btn-primary">New subcategory</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="categoryId" asp-items="Model.Categories" class="form-select">
+            <option value="">All categories</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-secondary">Filter</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th class="text-end">Products</th>
+                <th>Modified</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var subcategory in Model.Subcategories)
+            {
+                <tr>
+                    <td>@subcategory.ProductSubcategoryID</td>
+                    <td>@subcategory.Name</td>
+                    <td>@subcategory.CategoryName</td>
+                    <td class="text-end">@subcategory.ProductCount</td>
+                    <td class="text-nowrap">@Format.Date(subcategory.ModifiedDate)</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@subcategory.ProductSubcategoryID" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@subcategory.ProductSubcategoryID" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

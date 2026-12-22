@@ -1,0 +1,56 @@
+@model IReadOnlyList<Department>
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Departments</h1>
+        <span class="object-name">HumanResources.Department, read and written with ADO.NET</span>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">New department</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="search" name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search by name or group" />
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Group</th>
+                <th class="text-end">Current employees</th>
+                <th>Modified</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">No departments match.</td></tr>
+            }
+            @foreach (var department in Model)
+            {
+                <tr>
+                    <td>@department.DepartmentID</td>
+                    <td>@department.Name</td>
+                    <td>@department.GroupName</td>
+                    <td class="text-end">@department.CurrentEmployeeCount</td>
+                    <td class="text-nowrap">@Format.Date(department.ModifiedDate)</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@department.DepartmentID" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@department.DepartmentID" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

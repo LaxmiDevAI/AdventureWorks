@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<h1 class="h3 mb-3">Reports</h1>
+<p class="text-muted">Read only pages that depend on database code objects (views and routines) in the PostgreSQL database.</p>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Sales people</h2>
+                <p class="mb-2">Sales this year, last year and against quota for every sales person.</p>
+                <p class="small text-muted">EF Core keyless entity mapped to the view <span class="object-name">Sales.vSalesPerson</span>.</p>
+                <a asp-action="SalesPeople" class="btn btn-outline-primary">Open</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Management chain</h2>
+                <p class="mb-2">Pick an employee and see every manager above them, up to the CEO.</p>
+                <p class="small text-muted">
+                    ADO.NET call to the database routine <span class="object-name">dbo.uspGetEmployeeManagers</span>,
+                    a recursive CTE over the organization hierarchy column <span class="object-name">HumanResources.Employee.OrganizationNode</span>.
+                </p>
+                <a asp-action="Managers" class="btn btn-outline-primary">Open</a>
+            </div>
+        </div>
+    </div>
+</div>

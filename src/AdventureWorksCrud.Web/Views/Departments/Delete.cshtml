@@ -1,0 +1,31 @@
+@model Department
+@{
+    ViewData["Title"] = "Delete department";
+}
+
+<h1 class="h3 mb-0">Delete department "@Model.Name"?</h1>
+<p class="text-muted">Runs a <code>DELETE</code> on <span class="object-name">HumanResources.Department</span> through ADO.NET.</p>
+
+<div class="alert alert-warning">
+    The 16 original departments are referenced by <span class="object-name">HumanResources.EmployeeDepartmentHistory</span>
+    (current and past employees), so the database will refuse to delete them with a foreign key violation.
+    Departments you created yourself can be deleted.
+</div>
+
+<dl class="row details">
+    <dt class="col-sm-3">ID</dt>
+    <dd class="col-sm-9">@Model.DepartmentID</dd>
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Group</dt>
+    <dd class="col-sm-9">@Model.GroupName</dd>
+    <dt class="col-sm-3">Current employees</dt>
+    <dd class="col-sm-9">@Model.CurrentEmployeeCount</dd>
+    <dt class="col-sm-3">Last modified</dt>
+    <dd class="col-sm-9">@Format.Timestamp(Model.ModifiedDate)</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.DepartmentID" method="post" class="d-flex gap-2">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
